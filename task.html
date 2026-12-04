@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post a Task | DOABLE</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .task-service label .service-icon {
+            display: block;
+            font-size: 34px;
+            color: #003049;
+            margin-bottom: 14px;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .task-service label:hover .service-icon {
+            transform: translateY(-4px);
+            color: #669BBC;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="task-page">
+
+    <div class="task-header">
+        <div class="container">
+            <a href="index.html" class="task-back">
+                <i class="bi bi-arrow-left"></i> Back to home
+            </a>
+
+            <h1>Post a Task</h1>
+            <p>Tell us what you need done and find the right people near you.</p>
+        </div>
+    </div>
+
+    <div class="container task-content">
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <form class="task-form" action="" method="post" enctype="multipart/form-data">
+
+                    <!-- SECTION 01 -->
+                    <div class="task-section">
+
+                        <div class="task-title">
+                            <span>01</span>
+                            <div>
+                                <h2>Choose a service</h2>
+                                <p>What type of help are you looking for?</p>
+                            </div>
+                        </div>
+
+                        <div class="task-services">
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-repairs" value="home-repairs" required>
+                                <label for="cat-repairs">
+                                    <i class="bi bi-house-gear service-icon"></i>
+                                    <span>Home Repairs</span>
+                                </label>
+                            </div>
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-cleaning" value="cleaning">
+                                <label for="cat-cleaning">
+                                    <i class="bi bi-droplet service-icon"></i>
+                                    <span>Cleaning</span>
+                                </label>
+                            </div>
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-plumbing" value="plumbing-electrical">
+                                <label for="cat-plumbing">
+                                    <i class="bi bi-plug service-icon"></i>
+                                    <span>Plumbing &amp; Electrical</span>
+                                </label>
+                            </div>
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-moving" value="moving-delivery">
+                                <label for="cat-moving">
+                                    <i class="bi bi-box-seam service-icon"></i>
+                                    <span>Moving &amp; Delivery</span>
+                                </label>
+                            </div>
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-errands" value="errands">
+                                <label for="cat-errands">
+                                    <i class="bi bi-calendar-check service-icon"></i>
+                                    <span>Errands &amp; Everyday Help</span>
+                                </label>
+                            </div>
+
+                            <div class="task-service">
+                                <input type="radio" name="category" id="cat-tech" value="technology">
+                                <label for="cat-tech">
+                                    <i class="bi bi-pc-display service-icon"></i>
+                                    <span>Technology Support</span>
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <label for="task-title" class="form-label">Task title</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="task-title"
+                            name="title"
+                            placeholder="e.g. Fix a leaking kitchen tap"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SECTION 02 -->
+                    <div class="task-section">
+
+                        <div class="task-title">
+                            <span>02</span>
+                            <div>
+                                <h2>Describe your task</h2>
+                                <p>Give us the details so people know how they can help.</p>
+                            </div>
+                        </div>
+
+                        <label for="task-details" class="form-label">Task description</label>
+
+                        <textarea
+                            class="form-control"
+                            id="task-details"
+                            name="details"
+                            rows="5"
+                            placeholder="Describe what needs to be done..."
+                            required
+                        ></textarea>
+
+                        <div class="form-text">
+                            The more details you share, the better the replies you'll get.
+                        </div>
+
+                        <label for="task-photos" class="form-label mt-4">
+                            Photos <span class="task-optional">(optional)</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            class="form-control"
+                            id="task-photos"
+                            name="photos"
+                            accept="image/*"
+                            multiple
+                        >
+
+                    </div>
+
+
+                    <!-- SECTION 03 -->
+                    <div class="task-section">
+
+                        <div class="task-title">
+                            <span>03</span>
+                            <div>
+                                <h2>Where and when?</h2>
+                                <p>Let people know where you are and when you need help.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-md-6">
+                                <label for="task-area" class="form-label">Area</label>
+
+                                <select class="form-select" id="task-area" name="area" required>
+                                    <option value="" selected disabled>Choose your area</option>
+                                    <option>Beirut</option>
+                                    <option>Mount Lebanon</option>
+                                    <option>Keserwan-Jbeil</option>
+                                    <option>North Lebanon</option>
+                                    <option>Akkar</option>
+                                    <option>Bekaa</option>
+                                    <option>Baalbek-Hermel</option>
+                                    <option>South Lebanon</option>
+                                    <option>Nabatieh</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="task-town" class="form-label">Town or neighbourhood</label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="task-town"
+                                    name="town"
+                                    placeholder="e.g. Achrafieh"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <label class="form-label">When do you need it done?</label>
+
+                        <div class="task-timing">
+
+                            <div>
+                                <input type="radio" name="when" id="when-asap" value="asap" checked>
+                                <label for="when-asap">
+                                    <i class="bi bi-lightning"></i>
+                                    As soon as possible
+                                </label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="when" id="when-date" value="date">
+                                <label for="when-date">
+                                    <i class="bi bi-calendar-event"></i>
+                                    Specific date
+                                </label>
+                            </div>
+
+                            <div>
+                                <input type="radio" name="when" id="when-flexible" value="flexible">
+                                <label for="when-flexible">
+                                    <i class="bi bi-clock"></i>
+                                    I'm flexible
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="task-date">
+                            <label for="task-date" class="form-label">Choose a date</label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="task-date"
+                                name="date"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- SECTION 04 -->
+                    <div class="task-section">
+
+                        <div class="task-title">
+                            <span>04</span>
+                            <div>
+                                <h2>Budget and contact</h2>
+                                <p>How can people reach you about your task?</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="task-budget" class="form-label">
+                                    Budget <span class="task-optional">(optional)</span>
+                                </label>
+
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input
+                                        type="number"
+                                        class="form-control"
+                                        id="task-budget"
+                                        name="budget"
+                                        min="0"
+                                        placeholder="e.g. 50"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="task-name" class="form-label">Your name</label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="task-name"
+                                    name="name"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="task-phone" class="form-label">Phone number</label>
+
+                                <div class="input-group">
+                                    <span class="input-group-text">+961</span>
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="task-phone"
+                                        name="phone"
+                                        placeholder="70 123 456"
+                                        autocomplete="tel-national"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="task-email" class="form-label">
+                                    Email <span class="task-optional">(optional)</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="task-email"
+                                    name="email"
+                                    autocomplete="email"
+                                >
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <div class="task-submit">
+                        <button type="submit" class="btn task-button">
+                            Post my task <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-4">
+
+                <aside class="task-sidebar">
+
+                    <div class="task-info">
+                        <h3>How it works</h3>
+
+                        <ol>
+                            <li>
+                                <span>1</span>
+                                <div>
+                                    <strong>Post your task</strong>
+                                    <p>Describe what you need. It takes a couple of minutes.</p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span>2</span>
+                                <div>
+                                    <strong>Hear from local people</strong>
+                                    <p>People nearby who can help will reach out to you.</p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span>3</span>
+                                <div>
+                                    <strong>Get it done</strong>
+                                    <p>Pick the person who suits you best and agree on the details.</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="task-info">
+                        <h3><i class="bi bi-lightbulb"></i> Tips for a great task</h3>
+
+                        <ul>
+                            <li>Be specific about what you need.</li>
+                            <li>Add photos if you can, they help a lot.</li>
+                            <li>Mention any deadline or access details.</li>
+                        </ul>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
